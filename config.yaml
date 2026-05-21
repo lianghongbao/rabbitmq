@@ -1,0 +1,33 @@
+RabbitMQ:
+  url: "amqp://lhb:123456@172.28.47.233:5672/"
+  host: "0.0.0.0"
+  port: 8080
+
+  # ==================== Direct Exchange ====================
+  # 点对点通信，精确匹配路由键
+  direct:
+    exchange: "direct.demo.exchange"
+    queue: "direct.demo.queue"
+    routingKey: "direct.routing.key"
+
+  # ==================== Fanout Exchange (Pub/Sub) ====================
+  # 广播模式，消息发送给所有绑定的队列
+  fanout:
+    exchange: "fanout.demo.exchange"
+
+  # ==================== Topic Exchange ====================
+  # 主题路由，路由键模式匹配 (* 匹配一个词，# 匹配零个或多个词)
+  topic:
+    exchange: "topic.demo.exchange"
+    routingKey: "user.*"
+    queue: "topic.demo.queue"
+
+  # ==================== Delay Message (TTL + DLX) ====================
+  # 延迟消息：消息进入延时队列，TTL 过期后通过死信交换机转发到处理队列
+  delay:
+    exchange: "delay.entry.exchange"
+    queue: "delay.wait.queue"
+    routingKey: "delay.entry.routing"
+    dlxExchange: "delay.dlx.exchange"
+    dlxQueue: "delay.process.queue"
+    dlxRoutingKey: "delay.dlx.routing"
